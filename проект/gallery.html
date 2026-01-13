@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея работ - PosterShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили для галереи */
+        .gallery-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: #f8f9fa;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: #4ECDC4;
+            color: white;
+            border-color: #4ECDC4;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #e9ecef;
+            border-color: #dee2e6;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-card:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .gallery-content {
+            padding: 1.5rem;
+        }
+
+        .gallery-content h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .gallery-content p {
+            color: #666;
+            margin: 0 0 15px 0;
+            line-height: 1.5;
+        }
+
+        .gallery-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .tag {
+            background: #f0f7ff;
+            color: #0066cc;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .gallery-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .gallery-price {
+            font-size: 1.5rem;
+            color: #FF6B6B;
+            font-weight: bold;
+        }
+
+        .gallery-btn {
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .gallery-btn:hover {
+            background: #3db8b0;
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #666;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .like-btn:hover {
+            background: white;
+            color: #ff4757;
+        }
+
+        .like-btn.liked {
+            color: #ff4757;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 3rem 0;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .page-btn.active {
+            background: #4ECDC4;
+            color: white;
+            border-color: #4ECDC4;
+        }
+
+        .page-btn:hover:not(.active) {
+            border-color: #4ECDC4;
+            color: #4ECDC4;
+        }
+
+        .gallery-info {
+            text-align: center;
+            margin: 2rem 0;
+            color: #666;
+        }
+
+        .view-mode {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .view-btn {
+            background: #f8f9fa;
+            border: 2px solid #eee;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: #4ECDC4;
+            color: white;
+            border-color: #4ECDC4;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .gallery-actions {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
+            }
+
+            .gallery-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="create-poster.html">Создать постер</a>
+            <a href="gallery.html" class="active">Галерея</a>
+            <a href="pricing.html">Цены</a>
+            <a href="faq.html">FAQ</a>
+            <div class="profile-menu" id="profileMenu">
+                <a href="profile.html" class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="orders.html"><i class="fas fa-clipboard-list"></i> Мои заказы</a>
+                    <a href="favorites.html"><i class="fas fa-heart"></i> Избранное</a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Корзина (<span
+                            id="cart-count">0</span>)</a>
+                    <a href="support.html"><i class="fas fa-headset"></i> Поддержка</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="gallery-header">
+            <h1 style="margin-bottom: 0.5rem;">Галерея готовых работ</h1>
+            <p style="color: #666; max-width: 800px; margin: 0 auto 2rem;">
+                Вдохновляйтесь работами наших клиентов или используйте готовые шаблоны для своего постера
+            </p>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="gallery-filters">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3 style="margin: 0;">Фильтры</h3>
+                    <p style="color: #666; margin: 5px 0 0 0;">Выберите стиль автомобиля</p>
+                </div>
+                <div class="view-mode">
+                    <span style="color: #666;">Вид:</span>
+                    <button class="view-btn active"><i class="fas fa-th"></i></button>
+                    <button class="view-btn"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все работы</button>
+                <button class="filter-btn" data-filter="sport">Спортивные</button>
+                <button class="filter-btn" data-filter="classic">Классические</button>
+                <button class="filter-btn" data-filter="suv">Внедорожники</button>
+                <button class="filter-btn" data-filter="luxury">Люкс</button>
+                <button class="filter-btn" data-filter="tuning">Тюнинг</button>
+                <button class="filter-btn" data-filter="retro">Ретро</button>
+            </div>
+        </div>
+
+        <!-- Галерея -->
+        <div class="gallery-container" id="galleryContainer">
+            <!-- Карточки будут генерироваться через JS -->
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination">
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Информация -->
+        <div class="gallery-info">
+            <h3>Как использовать галерею?</h3>
+            <p>Выберите понравившийся дизайн и нажмите "Создать похожий" - мы перенесем все настройки в конструктор</p>
+            <a href="create-poster.html" class="cta-button" style="display: inline-block; margin-top: 1rem;">
+                Создать свой постер с нуля
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PosterShop</h4>
+                <p>Создаем уникальные постеры с автомобилями.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@postershop.ru</p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+            </div>
+            <div class="footer-section">
+                <h4>Помощь</h4>
+                <a href="faq.html">Как заказать</a>
+                <a href="support.html">Консультация дизайнера</a>
+                <a href="#">Примеры использования</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Данные для галереи
+        const galleryData = [
+            {
+                id: 1,
+                title: "BMW M4 в городской среде",
+                description: "Динамичный постер с современным спортивным автомобилем",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["спортивный", "город", "современный"],
+                category: "sport",
+                price: "4999",
+                likes: 42
+            },
+            {
+                id: 2,
+                title: "Ford Mustang 1969 года",
+                description: "Ретро стиль для настоящих ценителей классики",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["ретро", "классика", "мустанг"],
+                category: "classic",
+                price: "5499",
+                likes: 38
+            },
+            {
+                id: 3,
+                title: "Land Rover в горах",
+                description: "Мощный внедорожник в природной среде",
+                image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["внедорожник", "природа", "приключения"],
+                category: "suv",
+                price: "5299",
+                likes: 31
+            },
+            {
+                id: 4,
+                title: "Mercedes S-класс",
+                description: "Элегантность и роскошь бизнес-класса",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["люкс", "бизнес", "элегантность"],
+                category: "luxury",
+                price: "6999",
+                likes: 27
+            },
+            {
+                id: 5,
+                title: "Тюнингованный Nissan GTR",
+                description: "Агрессивный дизайн и мощный тюнинг",
+                image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["тюнинг", "спорт", "агрессивный"],
+                category: "tuning",
+                price: "5799",
+                likes: 45
+            },
+            {
+                id: 6,
+                title: "Volkswagen Beetle",
+                description: "Милая классика в винтажном стиле",
+                image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["ретро", "винтаж", "классика"],
+                category: "retro",
+                price: "4699",
+                likes: 29
+            },
+            {
+                id: 7,
+                title: "Porsche 911 Turbo",
+                description: "Легендарный спорткар на горной дороге",
+                image: "https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["спорт", "гоночный", "премиум"],
+                category: "sport",
+                price: "6499",
+                likes: 51
+            },
+            {
+                id: 8,
+                title: "Jeep Wrangler",
+                description: "Внедорожник для настоящих экстремалов",
+                image: "https://images.unsplash.com/photo-1520256862855-398228c41684?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                tags: ["внедорожник", "экстрим", "природа"],
+                category: "suv",
+                price: "5199",
+                likes: 33
+            }
+        ];
+
+        function renderGallery(filter = 'all') {
+            const container = document.getElementById('galleryContainer');
+            const filteredData = filter === 'all'
+                ? galleryData
+                : galleryData.filter(item => item.category === filter);
+
+            container.innerHTML = filteredData.map(item => `
+                <div class="gallery-card" data-category="${item.category}">
+                    <button class="like-btn ${localStorage.getItem(`like_${item.id}`) ? 'liked' : ''}" 
+                            onclick="toggleLike(${item.id}, this)">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <img src="${item.image}" alt="${item.title}" class="gallery-image">
+                    <div class="gallery-content">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        <div class="gallery-tags">
+                            ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="gallery-actions">
+                            <div class="gallery-price">${item.price} ₽</div>
+                            <button class="gallery-btn" onclick="createSimilar(${item.id})">
+                                <i class="fas fa-magic"></i> Создать похожий
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleLike(id, button) {
+            const key = `like_${id}`;
+            if (localStorage.getItem(key)) {
+                localStorage.removeItem(key);
+                button.classList.remove('liked');
+            } else {
+                localStorage.setItem(key, 'true');
+                button.classList.add('liked');
+            }
+        }
+
+        function createSimilar(id) {
+            const item = galleryData.find(i => i.id === id);
+            if (item) {
+                // Сохраняем выбранный шаблон для конструктора
+                localStorage.setItem('selectedTemplate', JSON.stringify(item));
+                // Перенаправляем в конструктор
+                window.location.href = 'create-poster.html';
+            }
+        }
+
+        // Инициализация галереи
+        document.addEventListener('DOMContentLoaded', function () {
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+
+            // Рендерим галерею
+            renderGallery();
+
+            // Обработчики фильтров
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    renderGallery(this.dataset.filter);
+                });
+            });
+
+            // Обработчики вида
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const container = document.getElementById('galleryContainer');
+                    if (this.querySelector('.fa-list')) {
+                        container.style.gridTemplateColumns = '1fr';
+                    } else {
+                        container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(350px, 1fr))';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверка авторизации на защищенных страницах
+        document.addEventListener('DOMContentLoaded', function () {
+            // Для страниц, требующих авторизации
+            if (window.location.pathname.includes('profile.html') ||
+                window.location.pathname.includes('orders.html') ||
+                window.location.pathname.includes('favorites.html')) {
+                auth.requireAuth();
+            }
+
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        });
+    </script>
+</body>
+
+</html>

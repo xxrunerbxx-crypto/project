@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заказы - PosterShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Аналогичная шапка -->
+    <header class="header">...</header>
+
+    <main class="main-container">
+        <h2>Мои заказы</h2>
+        <div id="orders-list">
+            <!-- Заказы будут загружены через JS -->
+        </div>
+    </main>
+
+    <!-- Аналогичный футер -->
+    <footer class="footer">...</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const ordersList = document.getElementById('orders-list');
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<p>У вас еще нет заказов</p>';
+                return;
+            }
+
+            ordersList.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <h3>Заказ №${order.id}</h3>
+                    <p>Дата: ${order.date}</p>
+                    <p>Статус: В обработке</p>
+                    <p>Итого: ${order.total} ₽</p>
+                    <button onclick="viewOrderDetails(${order.id})">Подробнее</button>
+                </div>
+            `).join('');
+        });
+    </script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверка авторизации на защищенных страницах
+        document.addEventListener('DOMContentLoaded', function () {
+            // Для страниц, требующих авторизации
+            if (window.location.pathname.includes('profile.html') ||
+                window.location.pathname.includes('orders.html') ||
+                window.location.pathname.includes('favorites.html')) {
+                auth.requireAuth();
+            }
+
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        });
+    </script>
+</body>
+
+</html>

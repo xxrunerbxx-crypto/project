@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PosterShop - Заказ постеров с автомобилями</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+
+        <!-- В шапке create-poster.html измените навигацию: -->
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="create-poster.html" class="active">Создать постер</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="pricing.html">Цены</a>
+            <a href="faq.html">FAQ</a>
+            <!-- Иконка профиля -->
+            <div class="profile-menu" id="profileMenu">
+                <a href="profile.html" class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <!-- То же меню, что на главной -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        <div class="order-progress">
+            <div class="step active" data-step="1">
+                <span>1. Выбор рамки</span>
+            </div>
+            <div class="step" data-step="2">
+                <span>2. Выбор автомобиля</span>
+            </div>
+            <div class="step" data-step="3">
+                <span>3. Загрузка фото</span>
+            </div>
+            <div class="step" data-step="4">
+                <span>4. Дополнительно</span>
+            </div>
+            <div class="step" data-step="5">
+                <span>5. Данные для доставки</span>
+            </div>
+        </div>
+
+        <!-- Шаг 1: Выбор рамки -->
+        <!-- В разделе выбора товара добавьте: -->
+        <div class="product-rating" style="margin: 0.5rem 0; display: flex; align-items: center; gap: 5px;">
+            <div style="color: #FFD700;">
+                ★★★★☆
+            </div>
+            <span style="color: #666; font-size: 0.9rem;">4.5 (12 отзывов)</span>
+            <a href="reviews.html" style="color: #4ECDC4; font-size: 0.9rem; margin-left: 10px;">
+                Смотреть отзывы
+            </a>
+        </div>
+        <!-- Шаг 1: Выбор рамки -->
+        <section class="step-section active" id="step-1">
+            <h2>Выберите рамку для постера</h2>
+            <div class="frames-grid">
+                <div class="frame-item" data-frame="classic" data-price="499">
+                    <img src="https://via.placeholder.com/300x200/FF6B6B/FFFFFF?text=Классическая+рамка"
+                        alt="Классическая рамка">
+                    <h3>Классическая</h3>
+                    <p>Простая деревянная рамка</p>
+                    <p class="price">499 ₽</p>
+                    <button class="select-btn" data-type="frame">Выбрать</button>
+                </div>
+                <div class="frame-item" data-frame="modern" data-price="799">
+                    <img src="https://via.placeholder.com/300x200/4ECDC4/FFFFFF?text=Современная+рамка"
+                        alt="Современная рамка">
+                    <h3>Современная</h3>
+                    <p>Металлическая рамка</p>
+                    <p class="price">799 ₽</p>
+                    <button class="select-btn" data-type="frame">Выбрать</button>
+                </div>
+                <div class="frame-item" data-frame="premium" data-price="1299">
+                    <img src="https://via.placeholder.com/300x200/45B7D1/FFFFFF?text=Премиум+рамка" alt="Премиум рамка">
+                    <h3>Премиум</h3>
+                    <p>Рамка со стеклом</p>
+                    <p class="price">1299 ₽</p>
+                    <button class="select-btn" data-type="frame">Выбрать</button>
+                </div>
+                <div class="frame-item" data-frame="no-frame" data-price="0">
+                    <img src="https://via.placeholder.com/300x200/96CEB4/FFFFFF?text=Без+рамки" alt="Без рамки">
+                    <h3>Без рамки</h3>
+                    <p>Только постер</p>
+                    <p class="price">0 ₽</p>
+                    <button class="select-btn" data-type="frame">Выбрать</button>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="next-btn" onclick="nextStep(2)">Далее: Выбор автомобиля</button>
+            </div>
+        </section>
+
+        <!-- Шаг 2: Выбор автомобиля -->
+        <section class="step-section" id="step-2">
+            <h2>Выберите автомобиль для постера</h2>
+            <div class="cars-grid">
+                <div class="car-item" data-car="sport" data-price="2999">
+                    <img src="https://via.placeholder.com/300x200/FFEAA7/000000?text=Спортивный+автомобиль"
+                        alt="Спортивный автомобиль">
+                    <h3>Спортивный</h3>
+                    <p>Динамичный дизайн</p>
+                    <p class="price">2999 ₽</p>
+                    <button class="select-btn" data-type="car">Выбрать</button>
+                </div>
+                <div class="car-item" data-car="classic" data-price="3499">
+                    <img src="https://via.placeholder.com/300x200/DDA0DD/000000?text=Классический+автомобиль"
+                        alt="Классический автомобиль">
+                    <h3>Классический</h3>
+                    <p>Ретро стиль</p>
+                    <p class="price">3499 ₽</p>
+                    <button class="select-btn" data-type="car">Выбрать</button>
+                </div>
+                <div class="car-item" data-car="suv" data-price="3299">
+                    <img src="https://via.placeholder.com/300x200/98D8C8/000000?text=Внедорожник" alt="Внедорожник">
+                    <h3>Внедорожник</h3>
+                    <p>Мощный и стильный</p>
+                    <p class="price">3299 ₽</p>
+                    <button class="select-btn" data-type="car">Выбрать</button>
+                </div>
+                <div class="car-item" data-car="custom" data-price="3999">
+                    <img src="https://via.placeholder.com/300x200/F7B7A3/000000?text=Кастомный+автомобиль"
+                        alt="Кастомный автомобиль">
+                    <h3>Кастомный</h3>
+                    <p>По вашему фото</p>
+                    <p class="price">3999 ₽</p>
+                    <button class="select-btn" data-type="car">Выбрать</button>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="prev-btn" onclick="prevStep(1)">Назад</button>
+                <button class="next-btn" onclick="nextStep(3)">Далее: Загрузка фото</button>
+            </div>
+        </section>
+
+        <!-- Шаг 3: Загрузка фото -->
+        <section class="step-section" id="step-3">
+            <h2>Загрузите фото или выберите из готовых</h2>
+            <div class="photo-options">
+                <div class="upload-section">
+                    <h3>Загрузить свое фото</h3>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Перетащите фото сюда или нажмите для выбора</p>
+                        <input type="file" id="photoUpload" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">Выбрать
+                            файл</button>
+                    </div>
+                    <div class="preview" id="photoPreview"></div>
+                </div>
+
+                <div class="premade-section">
+                    <h3>Готовые шаблоны</h3>
+                    <div class="premade-grid">
+                        <div class="premade-item" data-template="1">
+                            <img src="https://via.placeholder.com/200x150/FF6B6B/FFFFFF?text=Шаблон+1" alt="Шаблон 1">
+                            <button class="select-btn" data-type="template">Выбрать</button>
+                        </div>
+                        <div class="premade-item" data-template="2">
+                            <img src="https://via.placeholder.com/200x150/4ECDC4/FFFFFF?text=Шаблон+2" alt="Шаблон 2">
+                            <button class="select-btn" data-type="template">Выбрать</button>
+                        </div>
+                        <div class="premade-item" data-template="3">
+                            <img src="https://via.placeholder.com/200x150/45B7D1/FFFFFF?text=Шаблон+3" alt="Шаблон 3">
+                            <button class="select-btn" data-type="template">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="prev-btn" onclick="prevStep(2)">Назад</button>
+                <button class="next-btn" onclick="nextStep(4)">Далее: Дополнительные опции</button>
+            </div>
+        </section>
+
+        <!-- Шаг 4: Дополнительные опции -->
+        <section class="step-section" id="step-4">
+            <h2>Дополнительные опции (по желанию)</h2>
+            <div class="extras-grid">
+                <div class="extra-item" data-extra="background" data-price="500">
+                    <h3>Смена фона</h3>
+                    <p>Замена фона на выбранный</p>
+                    <p class="price">+500 ₽</p>
+                    <label class="checkbox">
+                        <input type="checkbox" name="extras" value="background">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="extra-item" data-extra="logo" data-price="300">
+                    <h3>Добавление логотипа</h3>
+                    <p>Ваш логотип на постере</p>
+                    <p class="price">+300 ₽</p>
+                    <label class="checkbox">
+                        <input type="checkbox" name="extras" value="logo">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="extra-item" data-extra="text" data-price="200">
+                    <h3>Текст на постере</h3>
+                    <p>Добавление надписи</p>
+                    <p class="price">+200 ₽</p>
+                    <label class="checkbox">
+                        <input type="checkbox" name="extras" value="text">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="extra-item" data-extra="fast" data-price="1000">
+                    <h3>Срочное изготовление</h3>
+                    <p>Готово за 24 часа</p>
+                    <p class="price">+1000 ₽</p>
+                    <label class="checkbox">
+                        <input type="checkbox" name="extras" value="fast">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="wishes">
+                <h3>Ваши пожелания к постеру</h3>
+                <textarea id="wishesText"
+                    placeholder="Опишите дополнительные пожелания к дизайну постера..."></textarea>
+            </div>
+
+            <div class="summary">
+                <h3>Итого: <span id="total-price">0</span> ₽</h3>
+            </div>
+
+            <div class="navigation">
+                <button class="prev-btn" onclick="prevStep(3)">Назад</button>
+                <button class="next-btn" onclick="nextStep(5)">Далее: Данные для доставки</button>
+            </div>
+        </section>
+
+        <!-- Шаг 5: Данные для доставки -->
+        <section class="step-section" id="step-5">
+            <h2>Данные для доставки</h2>
+            <form id="delivery-form" class="delivery-form">
+                <div class="form-group">
+                    <label for="name">Имя и Фамилия *</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Адрес доставки *</label>
+                    <textarea id="address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Комментарий к заказу</label>
+                    <textarea id="comments" placeholder="Дополнительные пожелания к доставке..."></textarea>
+                </div>
+
+                <div class="summary">
+                    <h3>Итог заказа:</h3>
+                    <div id="order-summary"></div>
+                    <h3>К оплате: <span id="final-price">0</span> ₽</h3>
+                </div>
+
+                <div class="navigation">
+                    <button type="button" class="prev-btn" onclick="prevStep(4)">Назад</button>
+                    <button type="submit" class="submit-btn">Оформить заказ</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Корзина (боковая панель) -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Товары будут добавляться с помощью JS -->
+        </div>
+        <div class="cart-total">
+            <p>Итого: <span id="cart-total-price">0</span> ₽</p>
+            <button class="checkout-btn" onclick="window.location.href='cart.html'">Перейти в корзину</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О нас</h4>
+                <p>Создаем уникальные постеры с автомобилями с 2024 года</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@postershop.ru</p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+            </div>
+            <div class="footer-section">
+                <h4>Способы оплаты</h4>
+                <p>Карты, онлайн-платежи, наличные</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверка авторизации на защищенных страницах
+        document.addEventListener('DOMContentLoaded', function () {
+            // Для страниц, требующих авторизации
+            if (window.location.pathname.includes('profile.html') ||
+                window.location.pathname.includes('orders.html') ||
+                window.location.pathname.includes('favorites.html')) {
+                auth.requireAuth();
+            }
+
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        });
+    </script>
+</body>
+
+</html>

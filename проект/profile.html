@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль - PosterShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/profil.css">
+       
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="create-poster.html">Создать постер</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="pricing.html">Цены</a>
+            <a href="faq.html">FAQ</a>
+            <!-- Иконка профиля -->
+            <div class="profile-menu" id="profileMenu">
+                <a href="profile.html" class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="orders.html"><i class="fas fa-clipboard-list"></i> Мои заказы</a>
+                    <a href="favorites.html"><i class="fas fa-heart"></i> Избранное</a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Корзина (<span
+                            id="cart-count">0</span>)</a>
+                    <a href="support.html"><i class="fas fa-headset"></i> Поддержка</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Профиль -->
+    <main class="main-container">
+        <div class="profile-header">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> На главную
+            </a>
+
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                    <!-- <img src="user-avatar.jpg" alt="Аватар"> -->
+                </div>
+                <h2>Александр Иванов</h2>
+                <p>Клиент с 2024 года</p>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5</span>
+                        <span>Заказов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span>В избранном</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span>Рейтинг</span>
+                    </div>
+                </div>
+
+                <button class="edit-profile-btn">
+                    <i class="fas fa-edit"></i> Редактировать профиль
+                </button>
+            </div>
+        </div>
+
+        <!-- Основная информация -->
+        <div class="profile-grid">
+            <div class="profile-card">
+                <h3><i class="fas fa-user-circle"></i> Личная информация</h3>
+                <div class="info-item">
+                    <span class="info-label">Имя:</span>
+                    <span class="info-value">Александр Иванов</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">alexander@example.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Телефон:</span>
+                    <span class="info-value">+7 (999) 123-45-67</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Город:</span>
+                    <span class="info-value">Москва</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Дата регистрации:</span>
+                    <span class="info-value">15.01.2024</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Адреса доставки</h3>
+                <div class="info-item">
+                    <span class="info-label">Основной адрес:</span>
+                    <span class="info-value">ул. Автомобильная, 12, кв. 45</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Дополнительный адрес:</span>
+                    <span class="info-value">ул. Постерная, 34</span>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-plus"></i> Добавить адрес
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-edit"></i> Изменить
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3><i class="fas fa-credit-card"></i> Способы оплаты</h3>
+                <div class="info-item">
+                    <span class="info-label">Карта Visa:</span>
+                    <span class="info-value">•••• 1234</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ЮMoney:</span>
+                    <span class="info-value">alexander@yoomoney.ru</span>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-plus"></i> Добавить карту
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-cog"></i> Настройки
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3><i class="fas fa-cog"></i> Настройки аккаунта</h3>
+                <div class="info-item">
+                    <span class="info-label">Email уведомления:</span>
+                    <span class="info-value">Включены</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">SMS уведомления:</span>
+                    <span class="info-value">Выключены</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Язык:</span>
+                    <span class="info-value">Русский</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Тема:</span>
+                    <span class="info-value">Светлая</span>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-bell"></i> Уведомления
+                    </a>
+                    <a href="settings.html" class="action-btn">
+                        <i class="fas fa-sliders-h"></i> Все настройки
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Последние заказы -->
+        <div class="profile-card recent-orders">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3><i class="fas fa-clipboard-list"></i> Последние заказы</h3>
+                <a href="orders.html" style="color: #4ECDC4; text-decoration: none;">
+                    Все заказы <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="order-item">
+                <div>
+                    <h4 style="margin: 0 0 5px 0;">Постер с BMW M4</h4>
+                    <p style="margin: 0; color: #666;">Заказ №PS-2024-001</p>
+                    <p style="margin: 5px 0 0 0; color: #666;">15 января 2024</p>
+                </div>
+                <div>
+                    <span class="order-status status-delivered">Доставлен</span>
+                    <p style="margin: 10px 0 0 0; font-weight: bold; color: #333;">4 999 ₽</p>
+                </div>
+            </div>
+
+            <div class="order-item">
+                <div>
+                    <h4 style="margin: 0 0 5px 0;">Постер с Porsche 911</h4>
+                    <p style="margin: 0; color: #666;">Заказ №PS-2024-002</p>
+                    <p style="margin: 5px 0 0 0; color: #666;">20 января 2024</p>
+                </div>
+                <div>
+                    <span class="order-status status-processing">В обработке</span>
+                    <p style="margin: 10px 0 0 0; font-weight: bold; color: #333;">7 999 ₽</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="profile-card">
+            <h3><i class="fas fa-bolt"></i> Быстрые действия</h3>
+            <div class="quick-actions" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <a href="create-poster.html" class="action-btn">
+                    <i class="fas fa-plus"></i> Новый заказ
+                </a>
+                
+                <a href="orders.html" class="action-btn">
+                    <i class="fas fa-history"></i> История заказов
+                </a>
+                <a href="support.html" class="action-btn">
+                    <i class="fas fa-headset"></i> Поддержка
+                </a>
+                <a href="faq.html" class="action-btn">
+                    <i class="fas fa-question-circle"></i> FAQ
+                </a>
+                <a href="#" class="action-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PosterShop</h4>
+                <p>Создаем уникальные постеры с автомобилями с 2024 года.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@postershop.ru</p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+            </div>
+            <div class="footer-section">
+                <h4>Помощь</h4>
+                <a href="faq.html">Частые вопросы</a>
+                <a href="support.html">Написать в поддержку</a>
+                <a href="#">Возврат и обмен</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+
+            // Кнопка выхода
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                if (confirm('Вы уверены, что хотите выйти?')) {
+                    // Здесь можно добавить логику выхода
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем авторизацию
+            const user = auth.requireAuth();
+            if (!user) return;
+
+            // Загружаем заказы пользователя
+            const orders = db.getUserOrders(user.id);
+            const ordersContainer = document.querySelector('.recent-orders');
+            
+            if (ordersContainer && orders.length > 0) {
+                const ordersHTML = orders.map(order => `
+                    <div class="order-item">
+                        <div>
+                            <h4 style="margin: 0 0 5px 0;">${order.items[0]?.name || 'Заказ'}</h4>
+                            <p style="margin: 0; color: #666;">${order.id}</p>
+                            <p style="margin: 5px 0 0 0; color: #666;">
+                                ${new Date(order.date).toLocaleDateString('ru-RU')}
+                            </p>
+                        </div>
+                        <div>
+                            <span class="order-status status-${order.status}">
+                                ${getStatusText(order.status)}
+                            </span>
+                            <p style="margin: 10px 0 0 0; font-weight: bold; color: #333;">
+                                ${order.total} ₽
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Находим контейнер для заказов и заменяем содержимое
+                const ordersList = ordersContainer.querySelector('.order-item');
+                if (ordersList) {
+                    ordersList.outerHTML = ordersHTML;
+                } else {
+                    ordersContainer.innerHTML = ordersHTML;
+                }
+            }
+
+            function getStatusText(status) {
+                const statuses = {
+                    'processing': 'В обработке',
+                    'shipped': 'Отправлен',
+                    'delivered': 'Доставлен',
+                    'cancelled': 'Отменен'
+                };
+                return statuses[status] || status;
+            }
+
+            // Обработчик кнопки выхода
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                auth.logout();
+            });
+
+            // Обработчик редактирования профиля
+            document.querySelector('.edit-profile-btn').addEventListener('click', function() {
+                // Здесь можно реализовать редактирование профиля
+                alert('Функция редактирования профиля в разработке');
+            });
+        });
+    </script>
+</body>
+
+</html>

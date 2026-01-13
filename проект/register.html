@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - PosterShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Используем те же стили, что и в login.html */
+        .auth-container {
+            max-width: 500px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-header p {
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4ECDC4;
+        }
+        
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .auth-btn:hover {
+            background: #3db8b0;
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .auth-links a {
+            color: #4ECDC4;
+            text-decoration: none;
+        }
+        
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #f44336;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .success-message {
+            background: #e8f5e9;
+            color: #4caf50;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .requirements {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+        
+        .requirements.valid {
+            color: #4caf50;
+        }
+        
+        .requirements.invalid {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+        
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="create-poster.html">Создать постер</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="faq.html">FAQ</a>
+            <a href="login.html" class="profile-icon">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Регистрация</h1>
+                <p>Создайте аккаунт, чтобы сохранять заказы и получать скидки</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Имя и фамилия *</label>
+                    <input type="text" id="registerName" class="form-control" required 
+                           placeholder="Иван Иванов">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">Email *</label>
+                    <input type="email" id="registerEmail" class="form-control" required 
+                           placeholder="ваш@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPhone">Телефон *</label>
+                    <input type="tel" id="registerPhone" class="form-control" required 
+                           placeholder="+7 (999) 123-45-67">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerCity">Город *</label>
+                    <input type="text" id="registerCity" class="form-control" required 
+                           placeholder="Москва">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">Пароль *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" class="form-control" required 
+                               placeholder="Минимум 6 символов">
+                        <button type="button" class="password-toggle" onclick="togglePassword('registerPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="requirements" id="passwordRequirements">
+                        Пароль должен содержать минимум 6 символов
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Подтвердите пароль *</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerConfirmPassword" class="form-control" required 
+                               placeholder="Повторите пароль">
+                        <button type="button" class="password-toggle" onclick="togglePassword('registerConfirmPassword', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="requirements" id="confirmRequirements">
+                        Пароли должны совпадать
+                    </div>
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="agreeTerms" required style="margin-top: 3px;">
+                        <span>Я соглашаюсь с <a href="#" style="color: #4ECDC4;">условиями использования</a> 
+                        и <a href="#" style="color: #4ECDC4;">политикой конфиденциальности</a></span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Зарегистрироваться
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+                <p>Вернуться на <a href="index.html">главную страницу</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PosterShop</h4>
+                <p>Создаем уникальные постеры с автомобилями.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@postershop.ru</p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Функция переключения видимости пароля
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Валидация пароля в реальном времени
+        document.getElementById('registerPassword').addEventListener('input', function() {
+            const password = this.value;
+            const requirements = document.getElementById('passwordRequirements');
+            
+            if (password.length >= 6) {
+                requirements.textContent = '✓ Пароль соответствует требованиям';
+                requirements.className = 'requirements valid';
+            } else {
+                requirements.textContent = 'Пароль должен содержать минимум 6 символов';
+                requirements.className = 'requirements invalid';
+            }
+            
+            // Проверяем совпадение паролей
+            checkPasswordMatch();
+        });
+
+        // Проверка совпадения паролей
+        document.getElementById('registerConfirmPassword').addEventListener('input', checkPasswordMatch);
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const requirements = document.getElementById('confirmRequirements');
+            
+            if (confirmPassword === '') {
+                requirements.textContent = 'Пароли должны совпадать';
+                requirements.className = 'requirements';
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                requirements.textContent = '✓ Пароли совпадают';
+                requirements.className = 'requirements valid';
+            } else {
+                requirements.textContent = '✗ Пароли не совпадают';
+                requirements.className = 'requirements invalid';
+            }
+        }
+
+        // Обработка формы регистрации
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                phone: document.getElementById('registerPhone').value,
+                city: document.getElementById('registerCity').value,
+                password: document.getElementById('registerPassword').value,
+                confirmPassword: document.getElementById('registerConfirmPassword').value
+            };
+            
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Сбрасываем сообщения
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+            
+            // Регистрация
+            const result = await auth.register(formData);
+            
+            if (result.success) {
+                successMessage.textContent = 'Регистрация успешна! Перенаправляем в профиль...';
+                successMessage.classList.add('show');
+                
+                // Перенаправляем через 2 секунды
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 2000);
+            } else {
+                errorMessage.textContent = result.errors.join(', ');
+                errorMessage.classList.add('show');
+            }
+        });
+
+        // Проверка авторизации при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = db.getCurrentUser();
+            if (user) {
+                window.location.href = 'profile.html';
+            }
+        });
+    </script>
+</body>
+</html>

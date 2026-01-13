@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PosterShop - Постеры с автомобилями на заказ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Стили для главной страницы */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #4ECDC4;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #3db8b0;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #4ECDC4;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-preview {
+            margin: 4rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .testimonials {
+            background: #f9f9f9;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            border-radius: 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 4rem;
+            color: #4ECDC4;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .how-it-works {
+            margin: 4rem 0;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #4ECDC4;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background: white;
+            padding: 0 1rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: #4ECDC4;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .pricing {
+            margin: 4rem 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.popular {
+            border-color: #4ECDC4;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            color: #FF6B6B;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .social-proof {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4ECDC4;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .steps:before {
+                display: none;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+
+        <nav class="nav">
+
+            <a href="index.html" class="active">Главная</a>
+            <a href="create-poster.html">Создать постер</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="pricing.html">Цены</a>
+            <a href="faq.html">FAQ</a>
+            <!-- Иконка профиля вместо трех полосок -->
+            <div class="profile-menu" id="profileMenu">
+                <a href="profile.html" class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="orders.html"><i class="fas fa-clipboard-list"></i> Мои заказы</a>
+                    <a href="favorites.html"><i class="fas fa-heart"></i> Избранное</a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Корзина (<span
+                            id="cart-count">0</span>)</a>
+                    <a href="support.html"><i class="fas fa-headset"></i> Поддержка</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <h1>Создайте уникальный постер с вашим автомобилем</h1>
+        <p>Персонализированные постеры высокого качества с рамкой на выбор.
+            Более 1000 довольных клиентов по всей России.</p>
+        <a href="create-poster.html" class="cta-button">Создать свой постер</a>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        <!-- Как это работает -->
+        <section class="how-it-works">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Как это работает</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: #666;">
+                Всего 4 простых шага до вашего уникального постера
+            </p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Выберите дизайн</h3>
+                    <p>Выберите рамку и стиль автомобиля</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Загрузите фото</h3>
+                    <p>Добавьте фото автомобиля или выберите шаблон</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Настройте детали</h3>
+                    <p>Добавьте текст, фон или другие опции</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Получите заказ</h3>
+                    <p>Мы изготовим и доставим ваш постер</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Галерея работ -->
+        <section class="gallery-preview">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Примеры наших работ</h2>
+                <a href="gallery.html" style="color: #4ECDC4; text-decoration: none; font-weight: bold;">
+                    Смотреть все <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Спортивный автомобиль">
+                    <div class="gallery-item-overlay">
+                        <h3>Спортивный стиль</h3>
+                        <p>BMW M4 в городской среде</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Классический автомобиль">
+                    <div class="gallery-item-overlay">
+                        <h3>Ретро стиль</h3>
+                        <p>Ford Mustang 1969 года</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Внедорожник">
+                    <div class="gallery-item-overlay">
+                        <h3>Приключения</h3>
+                        <p>Land Rover в горах</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Быстрая доставка</h3>
+                <p>Доставка по всей России за 3-7 дней. В Москве и СПб - за 1-2 дня</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-palette"></i>
+                <h3>Индивидуальный дизайн</h3>
+                <p>Каждый постер создается по вашим пожеланиям и фотографиям</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-medal"></i>
+                <h3>Высокое качество</h3>
+                <p>Используем только профессиональные материалы и печать</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>Поддержка 24/7</h3>
+                <p>Наша команда всегда готова помочь с выбором и ответить на вопросы</p>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="testimonials">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Что говорят наши клиенты</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: #666;">
+                Более 1000 довольных клиентов по всей России
+            </p>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Заказывал постер с моей Tesla Model 3. Качество превзошло все ожидания!
+                        Рамка премиум-класса, печать четкая, цвета насыщенные. Теперь это главное
+                        украшение моего кабинета."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Александр">
+                        <div>
+                            <h4>Александр</h4>
+                            <p>Москва</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p>"Подарила мужу на день рождения постер с его любимым Porsche 911.
+                        Он был в восторге! Очень порадовала возможность добавить персональную
+                        надпись. Спасибо команде PosterShop за прекрасную работу!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Елена">
+                        <div>
+                            <h4>Елена</h4>
+                            <p>Санкт-Петербург</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p>"Как автоблогер, я ценю качественные фото. Заказал несколько постеров
+                        для студии - результат идеальный! Особенно понравилась опция смены фона,
+                        можно создать совершенно уникальную композицию."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Дмитрий">
+                        <div>
+                            <h4>Дмитрий</h4>
+                            <p>Казань</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Цены -->
+        <section class="pricing">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Наши тарифы</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: #666;">
+                Выберите подходящий вариант для вашего постера
+            </p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Базовый</h3>
+                    <div class="pricing-price">2999 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Постер 40x60 см</li>
+                        <li>Без рамки</li>
+                        <li>Цифровой макет</li>
+                        <li>Базовая коррекция</li>
+                        <li>Доставка 5-7 дней</li>
+                    </ul>
+                    <a href="create-poster.html" class="cta-button" style="padding: 0.8rem 2rem;">Выбрать</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div
+                        style="background: #4ECDC4; color: white; padding: 0.5rem; border-radius: 20px; margin-bottom: 1rem; display: inline-block;">
+                        ПОПУЛЯРНЫЙ
+                    </div>
+                    <h3>Стандарт</h3>
+                    <div class="pricing-price">4999 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Постер 50x70 см</li>
+                        <li>Классическая рамка</li>
+                        <li>Профессиональная ретушь</li>
+                        <li>Замена фона</li>
+                        <li>Доставка 3-5 дней</li>
+                        <li>До 3 правок</li>
+                    </ul>
+                    <a href="create-poster.html" class="cta-button" style="padding: 0.8rem 2rem;">Выбрать</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Премиум</h3>
+                    <div class="pricing-price">7999 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Постер 70x100 см</li>
+                        <li>Премиум рамка со стеклом</li>
+                        <li>Полная ретушь и коллаж</li>
+                        <li>Все дополнительные опции</li>
+                        <li>Экспресс доставка 1-2 дня</li>
+                        <li>Неограниченное число правок</li>
+                        <li>Подарочная упаковка</li>
+                    </ul>
+                    <a href="create-poster.html" class="cta-button" style="padding: 0.8rem 2rem;">Выбрать</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Социальное доказательство -->
+        <section class="social-proof">
+            <div class="stat">
+                <span class="stat-number">1000+</span>
+                <p>Довольных клиентов</p>
+            </div>
+            <div class="stat">
+                <span class="stat-number">4.9</span>
+                <p>Средняя оценка</p>
+            </div>
+            <div class="stat">
+                <span class="stat-number">24/7</span>
+                <p>Поддержка клиентов</p>
+            </div>
+            <div class="stat">
+                <span class="stat-number">98%</span>
+                <p>Клиентов рекомендуют</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер с галереей -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>PosterShop</h4>
+                <p>Создаем уникальные постеры с автомобилями с 2024 года.
+                    Качество, скорость и индивидуальный подход к каждому клиенту.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Навигация</h4>
+                <a href="index.html">Главная</a>
+                <a href="create-poster.html">Создать постер</a>
+                <a href="gallery.html">Галерея работ</a>
+                <a href="pricing.html">Цены</a>
+                <a href="faq.html">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-envelope"></i> info@postershop.ru</p>
+                <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Автомобильная, 12</p>
+            </div>
+            <div class="footer-section">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Галерея в футере -->
+        <div class="footer-gallery">
+            <h4 style="text-align: center; margin: 2rem 0;">Наши последние работы</h4>
+            <div class="gallery-scroll">
+                <div class="gallery-scroll-container" id="footerGallery">
+                    <!-- Галерея будет заполнена через JS -->
+                </div>
+                <button class="gallery-scroll-btn prev" onclick="scrollGallery(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="gallery-scroll-btn next" onclick="scrollGallery(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+            <div>
+                <a href="#" style="color: white; margin: 0 1rem;">Политика конфиденциальности</a>
+                <a href="#" style="color: white; margin: 0 1rem;">Условия использования</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Галерея в футере
+        function initFooterGallery() {
+            const gallery = [
+                { src: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 1' },
+                { src: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 2' },
+                { src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 3' },
+                { src: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 4' },
+                { src: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 5' },
+                { src: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80', alt: 'Автомобиль 6' },
+            ];
+
+            const container = document.getElementById('footerGallery');
+            gallery.forEach(item => {
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.alt;
+                img.style.width = '200px';
+                img.style.height = '150px';
+                img.style.objectFit = 'cover';
+                img.style.borderRadius = '8px';
+                img.style.marginRight = '10px';
+                container.appendChild(img);
+            });
+        }
+
+        function scrollGallery(direction) {
+            const container = document.getElementById('footerGallery');
+            container.scrollBy({ left: direction * 210, behavior: 'smooth' });
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', initFooterGallery);
+    </script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверка авторизации на защищенных страницах
+        document.addEventListener('DOMContentLoaded', function () {
+            // Для страниц, требующих авторизации
+            if (window.location.pathname.includes('profile.html') ||
+                window.location.pathname.includes('orders.html') ||
+                window.location.pathname.includes('favorites.html')) {
+                auth.requireAuth();
+            }
+
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        });
+    </script>
+    <script src="cart.js" defer></script>
+    <div id="cartItems"></div>
+    <div id="cart-total-price"></div>
+    <script>
+        const cart = new Cart();
+    </script>
+
+</body>
+
+</html>

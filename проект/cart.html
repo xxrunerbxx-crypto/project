@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - PosterShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1>Poster<span>Shop</span></h1>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Вернуться к покупкам</a>
+            <!-- ДОБАВЬТЕ ССЫЛКУ НА КОРЗИНУ С КОЛИЧЕСТВОМ -->
+            <a href="cart.html" class="cart-link">
+                Корзина <span id="cart-count">0</span>
+            </a>
+            <div class="menu-toggle" id="menuToggle">
+                <div class="menu-icon">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="dropdown-menu">
+                    <a href="index.html">Главная</a>
+                    <a href="orders.html">Мои заказы</a>
+                    <a href="profile.html">Профиль</a>
+                    <a href="settings.html">Настройки</a>
+                    <a href="cart.html">Корзина (<span id="cart-dropdown-count">0</span>)</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <h2>Ваша корзина</h2>
+
+        <div class="cart-page">
+            <div class="cart-items-container" id="cartPageItems">
+                <!-- Товары будут загружены через JS -->
+            </div>
+
+            <div class="cart-summary">
+                <h3>Итог заказа</h3>
+                <div class="summary-details">
+                    <p>Товары: <span id="summary-items">0</span> шт.</p>
+                    <p>Сумма: <span id="summary-subtotal">0</span> ₽</p>
+                    <p>Доставка: <span id="summary-shipping">500</span> ₽</p>
+                    <hr>
+                    <h4>Итого: <span id="summary-total">0</span> ₽</h4>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Оформить заказ</button>
+                <button class="clear-cart-btn" onclick="clearCart()">Очистить корзину</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О нас</h4>
+                <p>Создаем уникальные постеры с автомобилями с 2024 года</p>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@postershop.ru</p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+            </div>
+            <div class="footer-section">
+                <h4>Способы оплаты</h4>
+                <p>Карты, онлайн-платежи, наличные</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 PosterShop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        // Глобальные функции для cart.js
+        function clearCart() {
+            if (window.cart) {
+                window.cart.clearCart();
+                renderCartPage();
+            }
+        }
+
+        function updateQuantity(index, quantity) {
+            if (window.cart) {
+                window.cart.updateQuantity(index, quantity);
+                renderCartPage();
+            }
+        }
+
+        function removeItem(index) {
+            if (window.cart) {
+                window.cart.removeItem(index);
+                renderCartPage();
+            }
+        }
+
+        // Отображение корзины на отдельной странице
+        function renderCartPage() {
+            const cartPageItems = document.getElementById('cartPageItems');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Обновляем счетчик в шапке
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('cart-dropdown-count').textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartPageItems.innerHTML = `
+                    <div class="empty-cart-message">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Ваша корзина пуста</h3>
+                        <p>Добавьте товары из каталога</p>
+                        <a href="index.html" class="back-to-shop">Вернуться к покупкам</a>
+                    </div>
+                `;
+                updateSummary(0, 0);
+                return;
+            }
+
+            cartPageItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-page-item">
+                    <div class="item-image">
+                        ${item.image && item.image !== '' ?
+                    `<img src="${item.image}" alt="${item.name}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">` :
+                    `<div class="no-image">Нет фото</div>`}
+                    </div>
+                    <div class="item-details">
+                        <h4 style="margin: 0 0 5px 0;">${item.name}</h4>
+                        <p style="margin: 0 0 5px 0; color: #666;">${item.description}</p>
+                        <p class="item-price" style="color: #FF6B6B; font-weight: bold; margin: 0;">
+                            ${parseFloat(item.price).toFixed(2)} ₽ за шт.
+                        </p>
+                    </div>
+                    <div class="item-controls">
+                        <div class="quantity-control">
+                            <button onclick="updateQuantity(${index}, ${item.quantity - 1})">-</button>
+                            <span style="min-width: 40px; text-align: center;">${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <p class="item-total">${(parseFloat(item.price) * item.quantity).toFixed(2)} ₽</p>
+                        <button class="remove-btn" onclick="removeItem(${index})">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) =>
+                sum + (parseFloat(item.price) * item.quantity), 0
+            );
+            const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            updateSummary(subtotal, totalItemsCount);
+        }
+
+        function updateSummary(subtotal, itemsCount) {
+            const shipping = 500;
+            const total = subtotal + shipping;
+
+            document.getElementById('summary-items').textContent = itemsCount;
+            document.getElementById('summary-subtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('summary-shipping').textContent = shipping.toFixed(2);
+            document.getElementById('summary-total').textContent = total.toFixed(2);
+        }
+
+        function proceedToCheckout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert('Корзина пуста!');
+                return;
+            }
+            window.location.href = 'index.html#step-5';
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', renderCartPage);
+
+    </script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Проверка авторизации на защищенных страницах
+        document.addEventListener('DOMContentLoaded', function () {
+            // Для страниц, требующих авторизации
+            if (window.location.pathname.includes('profile.html') ||
+                window.location.pathname.includes('orders.html') ||
+                window.location.pathname.includes('favorites.html')) {
+                auth.requireAuth();
+            }
+
+            // Обновляем счетчик корзины
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = cartCount;
+        });
+    </script>
+</body>
+
+</html>
